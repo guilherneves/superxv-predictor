@@ -37,6 +37,7 @@ def parse(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
                 "points": row[3], "played": row[4], "bonus": row[8],
                 "pts_for": row[9], "pts_against": row[10],
                 "tries_for": row[12], "tries_against": row[13],
+                "conversions": row[15], "penalties": row[16],
             })
 
     matches = pd.DataFrame(matches)
