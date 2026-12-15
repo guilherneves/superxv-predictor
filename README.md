@@ -153,13 +153,16 @@ The notebooks show how each layer was built and tested; the final code is in `sr
 
 ## Usage
 
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
+
 ```bash
+git clone https://github.com/guilherneves/superxv-predictor.git
+cd superxv-predictor
 uv sync
 uv run python -m superxv.update
 ```
 
-Downloads the latest results, checks last week's predictions against what happened, and saves new predictions for the season and the next round.
-
+This downloads the latest results, checks last week's predictions against what happened, and saves new predictions for the season and the next round.
 ## Author
 
 Guilherme Neves · [LinkedIn](https://www.linkedin.com/in/guilherme-neves-6042722b9/) · MIT License
