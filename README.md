@@ -78,7 +78,7 @@ Penalties per game are not recorded, so c0 and c1 are estimated by maximum likel
 
 **Points = 5·tries + 2·conversions + 3·penalties.**
 
-Each game is simulated 10,000 times, including the uncertainty in the ratings. For the season, the whole competition is simulated 10,000 times with the official format: regular phase, final-phase groups, semi-finals, final, Plate and relegation play-off, with the official bonus-point and tie-break rules.
+Each game of the next round is simulated 10,000 times, including the uncertainty in the ratings. For the season, 10,000 full seasons are simulated with the official format (regular phase, final-phase groups, semi-finals, final, Plate and relegation play-off, with the official bonus-point and tie-break rules), and each probability is the share of seasons in which it happened.
 
 ## Evaluation
 
