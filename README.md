@@ -10,14 +10,14 @@ Every prediction is saved before the games are played, and checked against the r
 
 ### Round 8
 
-| Home | Away | Pts home | Pts away | Tries home | Tries away | Home win | Away win | Close (≤ 7) |
-|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| CR São Miguel | GDS Cascais | 14 | 38 | 1.8 | 5.5 | 9% | 90% | 15% |
-| CDUL | CF Belenenses | 27 | 25 | 3.3 | 3.0 | 53% | 44% | 32% |
-| GD Direito | SL Benfica | 29 | 23 | 3.6 | 2.7 | 60% | 37% | 31% |
-| CDUP | RC Santarém | 31 | 20 | 4.0 | 2.4 | 70% | 29% | 29% |
-| AAC | CR Técnico | 21 | 30 | 2.5 | 3.8 | 31% | 67% | 30% |
-| CR Setúbal | Agronomia Rugby | 9 | 57 | 1.2 | 8.6 | 1% | 99% | 3% |
+| Home | Away | Pts home | Pts away | Tries home | Tries away | Home win | Away win |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| CR São Miguel | GDS Cascais | 14 | 38 | 1.8 | 5.5 | 9% | 90% |
+| CDUL | CF Belenenses | 27 | 25 | 3.3 | 3.0 | 53% | 44% |
+| GD Direito | SL Benfica | 29 | 23 | 3.6 | 2.7 | 60% | 37% |
+| CDUP | RC Santarém | 31 | 20 | 4.0 | 2.4 | 70% | 29% |
+| AAC | CR Técnico | 21 | 30 | 2.5 | 3.8 | 31% | 67% |
+| CR Setúbal | Agronomia Rugby | 9 | 57 | 1.2 | 8.6 | 1% | 99% |
 
 ### Season
 
@@ -35,5 +35,3 @@ Every prediction is saved before the games are played, and checked against the r
 | CDUP | 8 | 0% | 0% | 0% | 0% | 7% |
 | RC Santarém | 6 | 0% | 0% | 0% | 0% | 29% |
 | CR Setúbal | 3 | 0% | 0% | 0% | 0% | **64%** |
-
-*All predictions: [`predictions/history.csv`](predictions/history.csv) (season, week by week) and [`predictions/games/`](predictions/games/) (one file per round, with the real results added once played).*
