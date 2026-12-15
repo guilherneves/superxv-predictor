@@ -65,3 +65,25 @@ penalties   ~ Poisson(e^(c0 + c1·|d|))
 **Points = 5·tries + 2·conversions + 3·penalties.**
 
 Each game is simulated 10,000 times, including the uncertainty in the ratings. For the season, the whole competition is simulated 10,000 times with the official format: regular phase, final-phase groups, semi-finals, final, Plate and relegation play-off, with the official bonus-point and tie-break rules.
+
+## Results
+
+All models are evaluated with a **backtest**: games are processed in chronological order, and each game is predicted using only the games played before it (122 games from 2025/26 and 2026/27).
+
+| Model | Brier (all games) | Brier (expected close) | Winner picked |
+|---|:-:|:-:|:-:|
+| Home team always wins | 0.253 | 0.258 | 46% |
+| Elo with margin of victory | 0.128 | 0.210 | 84% |
+| **Massey-tanh (this model)** | **0.102** | **0.168** | **86%** |
+
+*Brier score: average of (predicted probability − result)²; lower is better, and 0.25 is the same as always saying 50%. Expected close: the 50 games where Elo gave the home team 30–70% before kick-off.*
+
+**Main findings**
+
+- **20% lower error than Elo.** A paired bootstrap gives a Brier gain of 0.025 on all games (95% interval 0.006–0.043). On games expected to be close, the gain is larger (0.041) but still uncertain with only 50 games (95% interval −0.002 to 0.081).
+- **Well calibrated.** When the model gives a team 90%, it wins about 90% of the time.
+- **Tries are Poisson once team strength is known.** Across all games, tries vary 2.8 times more than their mean, which usually points to a Negative Binomial. But once the expected margin is known, the extra spread disappears (dispersion 0.92): it came from differences between teams, not from randomness within games.
+- **Offensive bonus points are predicted well.** The model halves the error of the base rate (Brier 0.095 vs 0.199).
+- **Close games have five times more penalties.** A team expects 2.4 penalties in a game expected to be even, and 0.5 in one expected to be one-sided.
+
+![How the title and relegation probabilities evolved](figures/evolution.png)
