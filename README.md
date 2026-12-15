@@ -35,3 +35,33 @@ Every prediction is saved before the games are played, and checked against the r
 | CDUP | 8 | 0% | 0% | 0% | 0% | 7% |
 | RC Santarém | 6 | 0% | 0% | 0% | 0% | 29% |
 | CR Setúbal | 3 | 0% | 0% | 0% | 0% | **64%** |
+
+## How it works
+
+The model has three layers. Each one is fitted only on games played before the prediction.
+
+**1. Team strength (Massey-tanh).** Every game gives one equation:
+
+```
+50·tanh(margin/50) = home advantage + rating_home − rating_away
+```
+
+The ratings that best fit all games at once are found by least squares. The tanh saturates the margin, so blowouts count less: a 10-point win counts as 10, a 50-point win as 38 and a 100-point win as 48. Last season's games count with half weight.
+
+**2. Tries (Poisson).** The expected margin d = home advantage + rating_home − rating_away gives the expected tries of each team:
+
+```
+tries_home ~ Poisson(e^(a + b·d))
+tries_away ~ Poisson(e^(a − b·d))
+```
+
+**3. Kicking.** Each try is converted 75% of the time, and penalties are more frequent when the game is expected to be close:
+
+```
+conversions ~ Binomial(tries, 0.75)
+penalties   ~ Poisson(e^(c0 + c1·|d|))
+```
+
+**Points = 5·tries + 2·conversions + 3·penalties.**
+
+Each game is simulated 10,000 times, including the uncertainty in the ratings. For the season, the whole competition is simulated 10,000 times with the official format: regular phase, final-phase groups, semi-finals, final, Plate and relegation play-off, with the official bonus-point and tie-break rules.
