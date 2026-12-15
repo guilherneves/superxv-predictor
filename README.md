@@ -160,6 +160,6 @@ uv run python -m superxv.update
 
 Downloads the latest results, checks last week's predictions against what happened, and saves new predictions for the season and the next round.
 
-## License
+## Author
 
-MIT.
+Guilherme Neves · [LinkedIn](https://www.linkedin.com/in/guilherme-neves-6042722b9/) · MIT License
