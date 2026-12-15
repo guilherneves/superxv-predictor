@@ -36,6 +36,8 @@ Every prediction is saved before the games are played, and checked against the r
 | RC Santarém | 6 | 0% | 0% | 0% | 0% | 29% |
 | CR Setúbal | 3 | 0% | 0% | 0% | 0% | **64%** |
 
+![How the title and relegation probabilities evolved](figures/evolution.png)
+
 ## How it works
 
 The model has three layers. Each one is fitted only on games played before the prediction.
@@ -68,7 +70,9 @@ Each game is simulated 10,000 times, including the uncertainty in the ratings. F
 
 ## Results
 
-All models are evaluated with a **backtest**: games are processed in chronological order, and each game is predicted using only the games played before it (122 games from 2025/26 and 2026/27).
+All results come from a **backtest**: games are processed in chronological order, and each one is predicted using only the games played before it (122 games from 2025/26 and 2026/27).
+
+### 1. Who wins: better than Elo
 
 | Model | Brier (all games) | Brier (expected close) | Winner picked |
 |---|:-:|:-:|:-:|
@@ -76,14 +80,29 @@ All models are evaluated with a **backtest**: games are processed in chronologic
 | Elo with margin of victory | 0.128 | 0.210 | 84% |
 | **Massey-tanh (this model)** | **0.102** | **0.168** | **86%** |
 
-*Brier score: average of (predicted probability − result)²; lower is better, and 0.25 is the same as always saying 50%. Expected close: the 50 games where Elo gave the home team 30–70% before kick-off.*
+*Brier score: average of (predicted probability − result)²; lower is better, 0.25 = always saying 50%. Expected close: the 50 games where Elo gave the home team 30–70% before kick-off.*
 
-**Main findings**
+The model cuts Elo's error by 20%. A paired bootstrap confirms the gain on all games (0.025, 95% interval 0.006–0.043). On games expected to be close the gain is larger (0.041) but still uncertain with 50 games (−0.002 to 0.081).
 
-- **20% lower error than Elo.** A paired bootstrap gives a Brier gain of 0.025 on all games (95% interval 0.006–0.043). On games expected to be close, the gain is larger (0.041) but still uncertain with only 50 games (95% interval −0.002 to 0.081).
-- **Well calibrated.** When the model gives a team 90%, it wins about 90% of the time.
-- **Tries are Poisson once team strength is known.** Across all games, tries vary 2.8 times more than their mean, which usually points to a Negative Binomial. But once the expected margin is known, the extra spread disappears (dispersion 0.92): it came from differences between teams, not from randomness within games.
-- **Offensive bonus points are predicted well.** The model halves the error of the base rate (Brier 0.095 vs 0.199).
-- **Close games have five times more penalties.** A team expects 2.4 penalties in a game expected to be even, and 0.5 in one expected to be one-sided.
+### 2. Tries: Poisson once team strength is known
 
-![How the title and relegation probabilities evolved](figures/evolution.png)
+Across all games, tries vary 2.8 times more than their mean, which usually points to a Negative Binomial. Once the expected margin is known, the extra spread disappears (dispersion 0.92): it came from differences between teams, not from randomness within games. A Poisson is enough.
+
+### 3. Bonus points
+
+Predicting the offensive bonus from the expected tries halves the error of the base rate (Brier 0.095 vs 0.199), and the predictions are well calibrated.
+
+### 4. Penalties
+
+Teams kick far more penalties when the game is expected to be close: 2.4 per team at |d| = 0, 0.5 at |d| = 30. Making penalties depend on |d| clearly improves the fit (log-likelihood +32 over a constant rate).
+
+### 5. Do simulated games look real?
+
+| | Real | Simulated |
+|---|:-:|:-:|
+| Points per game | 55.3 | 55.4 |
+| Offensive bonuses per game | 0.57 | 0.57 |
+| Draws | 1.1% | 1.5% |
+| Margin ≤ 7 | 23.7% | 19.7% |
+
+Simulated games match real ones, except that close games are slightly under-predicted (see limitations).
