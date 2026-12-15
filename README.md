@@ -125,10 +125,6 @@ Teams kick far more penalties when the game is expected to be close: 2.4 per tea
 
 ## Assumptions and limitations
 
-- **Format details not in the regulation:** final-phase groups are A = 1st, 4th, 5th, 8th and B = 2nd, 3rd, 6th, 7th; points do not carry over between phases; the final phase is played on neutral ground.
-- **Rounds 0–7** were rebuilt assuming games were played in their scheduled round. From round 8 on, predictions are saved each week before the games.
-- **Close games are slightly under-predicted:** 19.7% of simulated games end within 7 points, against 23.7% of real ones. A likely cause is that home and away scores are simulated independently, while real teams react to the score.
-- **Blowouts may be exaggerated in size** (not in winner) by the exponential tries model.
 - **Small sample:** 134 games over two seasons.
 
 ## Code
