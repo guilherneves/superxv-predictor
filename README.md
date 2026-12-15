@@ -36,7 +36,9 @@ Every prediction is saved before the games are played, and checked against the r
 | RC Santarém | 6 | 0% | 0% | 0% | 0% | 29% |
 | CR Setúbal | 3 | 0% | 0% | 0% | 0% | **64%** |
 
-![How the title and relegation probabilities evolved](figures/evolution.png)
+![Probability of winning the title and of relegation after each round](figures/evolution.png)
+
+*Figure 2. Probability of winning the title (left) and of being relegated (right) after each round, for teams with at least a 5% chance at some point. Each point comes from 10,000 simulations of the rest of the season, using only the games played up to that round. Rounds 0–7 were rebuilt afterwards; from round 8 on, each prediction is saved before the games.*
 
 ## How it works
 
@@ -74,15 +76,11 @@ All results come from a **backtest**: games are processed in chronological order
 
 ### 1. Who wins: better than Elo
 
-| Model | Brier (all games) | Brier (expected close) | Winner picked |
-|---|:-:|:-:|:-:|
-| Home team always wins | 0.253 | 0.258 | 46% |
-| Elo with margin of victory | 0.128 | 0.210 | 84% |
-| **Massey-tanh (this model)** | **0.102** | **0.168** | **86%** |
+![Prediction error of the three models, on all games and on games expected to be close](figures/brier.png)
 
-*Brier score: average of (predicted probability − result)²; lower is better, 0.25 = always saying 50%. Expected close: the 50 games where Elo gave the home team 30–70% before kick-off.*
+*Figure 1. Brier score of each model in the backtest: the average of (predicted probability − result)², where lower is better and 0.25 is the same as always saying 50%. "Games expected to be close" are the 50 games where Elo gave the home team between 30% and 70% before kick-off.*
 
-The model cuts Elo's error by 20%. A paired bootstrap confirms the gain on all games (0.025, 95% interval 0.006–0.043). On games expected to be close the gain is larger (0.041) but still uncertain with 50 games (−0.002 to 0.081).
+The model cuts Elo's error by 20% on all games (Brier 0.102 vs 0.128) and on games expected to be close (0.168 vs 0.210), and picks the winner in 86% of games. A paired bootstrap confirms the gain on all games (0.025, 95% interval 0.006–0.043). On close games the gain is larger (0.041) but still uncertain with only 50 games (−0.002 to 0.081).
 
 ### 2. Tries: Poisson once team strength is known
 
