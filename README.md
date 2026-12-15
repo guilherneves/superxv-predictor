@@ -1,6 +1,6 @@
 # Super XV Predictor 🏉
 
-Weekly predictions for the **Super XV**, the Portuguese rugby championship: who wins each game, by how much, with how many tries and bonus points, and how the season is likely to end (top 8, semi-finals, final, title and relegation).
+Weekly predictions for the **Super XV**, the Portuguese rugby championship: the probability of each team winning, the expected score and tries of every game, and how the season is likely to end (top 8, semi-finals, final, title and relegation).
 
 Every prediction is saved before the games are played, and checked against the real results the following week.
 
