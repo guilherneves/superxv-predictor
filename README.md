@@ -38,9 +38,9 @@ Every prediction is saved before the games are played, and checked against the r
 
 ### Title and relegation chances, round by round
 
-<img src="figures/evolution.png" alt="Probability of winning the title and of relegation after each round" width="700">
+![Probability of winning the title and of relegation after each round](figures/evolution.png)
 
-*Figure 2. Probability of winning the title (left) and of being relegated (right) after each round, for teams with at least a 5% chance at some point. Each point comes from 10,000 simulations of the rest of the season, using only the games played up to that round. Rounds 0–7 were rebuilt afterwards; from round 8 on, each prediction is saved before the games.*
+*Figure 1. Probability of winning the title (left) and of being relegated (right) after each round, for teams with at least a 5% chance at some point. Each point comes from 10,000 simulations of the rest of the season, using only the games played up to that round. Rounds 0–7 were rebuilt afterwards; from round 8 on, each prediction is saved before the games.*
 
 ## How it works
 
