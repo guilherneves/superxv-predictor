@@ -86,6 +86,8 @@ All results come from a **backtest**: games are processed in chronological order
 
 ### Match outcomes
 
+The model is compared with two baselines: always giving the home team its past win rate, and an Elo rating with margin of victory, a standard rating system in sports analytics that updates both teams after each game.
+
 <p align="center">
   <img src="figures/brier.png" alt="Prediction error of the three models, on all games and on games expected to be close" width="500">
 </p>
@@ -123,7 +125,7 @@ Teams kick far more penalties when the game is expected to be close: 2.4 per tea
 - **2026/27:** the FPR's public Google Sheet (results, tries and bonus points), downloaded each week. The raw sheet is not stored in this repository.
 - **2025/26:** scores from Flashscore, validated against the official standings. Tries from the English Wikipedia season page, for the regular phase and title group only (66 games). Bonus points computed from these tries match the Wikipedia tables exactly.
 
-## Assumptions and limitations
+## Limitations
 
 - **Small sample:** 134 games over two seasons.
 
