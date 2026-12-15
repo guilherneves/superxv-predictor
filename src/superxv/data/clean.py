@@ -18,7 +18,7 @@ NUMERIC = ["pts_home", "pts_away", "tries_home", "tries_away",
 
 
 def latest_raw() -> Path:
-    return sorted(RAW_DIR.glob("superxv_*.csv"))[-1]
+    return max(RAW_DIR.glob("superxv_*.csv"))
 
 
 def parse(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:

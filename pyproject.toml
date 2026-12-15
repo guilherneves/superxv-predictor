@@ -1,7 +1,7 @@
 [project]
 name = "superxv-predictor"
 version = "0.1.0"
-description = "Modelo Bayesiano de previsão do Super XV, o campeonato português de râguebi"
+description = "Weekly predictions for Super XV, the Portuguese rugby championship: match results, bonus points and season outcomes"
 readme = "README.md"
 authors = [
     { name = "Guilherme Neves", email = "gmasneves@gmail.com" }
