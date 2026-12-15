@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from superxv.data.matches import COLS, add_derived
+
 RAW_DIR = Path("data/raw")
 OUT_DIR = Path("data/processed")
 
@@ -53,24 +55,35 @@ def parse(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def check_bonus_rules(matches: pd.DataFrame) -> None:
-    """Valida as regras de bónus observadas contra os dados oficiais."""
+    """Check our bonus rules against the official bonus points."""
     p = matches[matches["played"]]
     for side, other in [("home", "away"), ("away", "home")]:
         tries_diff = p[f"tries_{side}"] - p[f"tries_{other}"]
         margin = p[f"pts_{side}"] - p[f"pts_{other}"]
         offensive = (p[f"tries_{side}"] >= 4) & (tries_diff >= 3)
         defensive = (margin < 0) & (margin >= -7)
-        expected = (offensive | defensive).astype(int)
+        expected = offensive.astype(int) + defensive.astype(int)
         wrong = p[expected != p[f"bonus_{side}"]]
         if len(wrong):
-            print(f"Bónus inesperado ({side}):\n", wrong[["game", "home", "away"]])
-    print("Verificação de bónus concluída.")
+            print(f"Unexpected bonus ({side}):\n", wrong[["game", "home", "away"]])
+    print("Bonus check done.")
+
+
+def to_common_format(matches: pd.DataFrame) -> pd.DataFrame:
+    """Same columns as the 2025/26 file, with derived columns recomputed."""
+    matches = matches.copy()
+    matches["season"] = "2026/27"
+    matches["phase"] = "regular"
+    matches["date"] = pd.NA
+    return add_derived(matches[COLS])
 
 
 if __name__ == "__main__":
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     matches, standings = parse(latest_raw())
+    check_bonus_rules(matches)
+
+    matches = to_common_format(matches)
     matches.to_csv(OUT_DIR / "matches.csv", index=False)
     standings.to_csv(OUT_DIR / "standings.csv", index=False)
-    print(f"{matches['played'].sum()} jogos jogados, {(~matches['played']).sum()} por jogar")
-    check_bonus_rules(matches)
+    print(f"{matches['played'].sum()} played, {(~matches['played']).sum()} to play")
