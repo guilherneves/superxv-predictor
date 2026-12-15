@@ -76,7 +76,7 @@ Each game is simulated 10,000 times, including the uncertainty in the ratings. F
 
 All results come from a **backtest**: games are processed in chronological order, and each one is predicted using only the games played before it (122 games from 2025/26 and 2026/27).
 
-### 1. Who wins: better than Elo
+### 1. Predicting the winner
 
 ![Prediction error of the three models, on all games and on games expected to be close](figures/brier.png)
 
