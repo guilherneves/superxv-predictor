@@ -1,4 +1,4 @@
-"""Weekly update: download results, clean them, check last predictions and predict again."""
+"""Weekly update: download results, check last week's predictions and predict again."""
 import runpy
 from datetime import date
 
@@ -10,35 +10,34 @@ from superxv.history import SEASON, fit_up_to, snapshot
 from superxv.predict import next_games, predict_games
 
 PRED_DIR = ROOT / "predictions"
-HISTORY = PRED_DIR / "history.csv"      # season table, one snapshot per update
-GAMES_LOG = PRED_DIR / "games_log.csv"  # every game prediction, with the real result once played
+HISTORY = PRED_DIR / "history.csv"  # season probabilities, one snapshot per week
+GAMES_DIR = PRED_DIR / "games"      # one file per week with the next round's games
 RESULT_COLS = ["pts_home", "pts_away", "tries_home", "tries_away"]
+PCT = ["top8", "semis", "final", "champion", "relegated"]
 
 
-def fill_results(log, fixtures):
-    """Add the real result to predicted games that have been played since."""
+def fill_results(fixtures):
+    """Add the real results to every weekly games file."""
     played = fixtures[fixtures["played"]][["home", "away"] + RESULT_COLS]
-    log = log.drop(columns=[c for c in RESULT_COLS if c in log], errors="ignore")
-    return log.merge(played, on=["home", "away"], how="left")
+    for path in sorted(GAMES_DIR.glob("*.csv")):
+        games = pd.read_csv(path).drop(columns=RESULT_COLS, errors="ignore")
+        games.merge(played, on=["home", "away"], how="left").to_csv(path, index=False)
 
 
-def report(log, since):
-    """How did the predictions made before `since` do on the games just played?"""
-    done = log.dropna(subset=["pts_home"])
-    done = done[done["date"] < since].sort_values("date").groupby(["home", "away"]).tail(1)
-    new = done[done["date"] == done["date"].max()] if len(done) else done
-    if new.empty:
+def report(path):
+    """Compare a weekly games file with what happened."""
+    games = pd.read_csv(path).dropna(subset=["pts_home"])
+    if games.empty:
         return
-    print(f"\nLast predictions ({new['date'].iloc[0]}) vs results:")
-    for g in new.itertuples():
+    print(f"\nPredictions of {path.stem} vs results:")
+    for g in games.itertuples():
         fav, p = (g.home, g.p_home_win) if g.p_home_win >= g.p_away_win else (g.away, g.p_away_win)
         winner = g.home if g.pts_home > g.pts_away else g.away if g.pts_away > g.pts_home else "draw"
-        ok = "✓" if winner == fav else "✗"
-        print(f"  {ok} {g.home} {g.pts_home:.0f}–{g.pts_away:.0f} {g.away} "
+        print(f"  {'✓' if winner == fav else '✗'} {g.home} {g.pts_home:.0f}–{g.pts_away:.0f} {g.away} "
               f"(predicted {g.exp_pts_home}–{g.exp_pts_away}, {fav} {p:.0%})")
-    y = np.where(new["pts_home"] > new["pts_away"], 1.0,
-                 np.where(new["pts_home"] < new["pts_away"], 0.0, 0.5))
-    print(f"  Brier score: {np.mean((new['p_home_win'] - y) ** 2):.3f}")
+    y = np.where(games["pts_home"] > games["pts_away"], 1.0,
+                 np.where(games["pts_home"] < games["pts_away"], 0.0, 0.5))
+    print(f"  Brier score: {np.mean((games['p_home_win'] - y) ** 2):.3f}")
 
 
 def main(download=True):
@@ -52,40 +51,40 @@ def main(download=True):
     last_round = int(fixtures.loc[fixtures["played"], "round"].max())
     games_played = int(fixtures["played"].sum())
     today = date.today().isoformat()
-    PRED_DIR.mkdir(exist_ok=True)
+    GAMES_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 2. Check the previous predictions against what happened
-    log = pd.read_csv(GAMES_LOG) if GAMES_LOG.exists() else pd.DataFrame()
-    if len(log):
-        log = fill_results(log, fixtures)
-        log.to_csv(GAMES_LOG, index=False)
-        report(log, today)
+    # 2. Check last week's predictions against what happened
+    fill_results(fixtures)
+    earlier = [p for p in sorted(GAMES_DIR.glob("*.csv")) if not p.stem.startswith(today)]
+    if earlier:
+        report(earlier[-1])
 
+    upcoming = next_games(fixtures)
+    games_file = GAMES_DIR / f"{today}_round{last_round + 1:02d}.csv"
     history = pd.read_csv(HISTORY) if HISTORY.exists() else pd.DataFrame()
-    if len(history) and games_played in set(history["games_played"]) and len(log):
+    already_done = len(history) and games_played in set(history["games_played"])
+    if already_done and any(GAMES_DIR.glob(f"*_round{last_round + 1:02d}.csv")):
         print(f"\nNo new games since the last update ({games_played} played).")
         return
 
-    # 3. New predictions: season table and upcoming games
+    # 3. New predictions: season probabilities and next round's games
     model = fit_up_to(last_round)
-    if not (len(history) and games_played in set(history["games_played"])):
+    if not already_done:
         new = snapshot(last_round, date=today, model=model)
         pd.concat([history, new], ignore_index=True).to_csv(HISTORY, index=False)
 
-    upcoming = predict_games(model, next_games(fixtures))
-    upcoming.insert(0, "date", today)
-    log = log[log["date"] != today] if len(log) else log  # one prediction per game per day
-    pd.concat([log, upcoming], ignore_index=True).to_csv(GAMES_LOG, index=False)
+    predictions = predict_games(model, upcoming)
+    predictions.insert(0, "date", today)
+    predictions.to_csv(games_file, index=False)
 
     latest = pd.read_csv(HISTORY)
     latest = latest[latest["games_played"] == games_played]
-    pct = ["top8", "semis", "final", "champion", "relegated"]
-    print(f"\nPredictions after round {last_round} ({games_played} games played):")
-    print(latest[["team", "points"] + pct]
-          .to_string(index=False, formatters={c: "{:.0%}".format for c in pct}))
-    print("\nUpcoming games:")
-    for g in upcoming.itertuples():
-        print(f"  R{g.round}: {g.home} {g.exp_pts_home}–{g.exp_pts_away} {g.away} | "
+    print(f"\nSeason after round {last_round} ({games_played} games played):")
+    print(latest[["team", "points"] + PCT]
+          .to_string(index=False, formatters={c: "{:.0%}".format for c in PCT}))
+    print(f"\nRound {last_round + 1} (saved to {games_file.relative_to(ROOT)}):")
+    for g in predictions.itertuples():
+        print(f"  {g.home} {g.exp_pts_home}–{g.exp_pts_away} {g.away} | "
               f"home {g.p_home_win:.0%}, away {g.p_away_win:.0%}, close {g.p_close:.0%}")
 
 

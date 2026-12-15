@@ -41,11 +41,7 @@ def predict_games(model, games, n=10000, seed=0):
 
 
 def next_games(fixtures):
-    """Games to play in the next round, plus any postponed games from earlier rounds."""
-    to_play = fixtures[~fixtures["played"]]
-    if to_play.empty:
-        return to_play
+    """Games of the next round (postponed games from earlier rounds are left out)."""
     played_rounds = fixtures.loc[fixtures["played"], "round"]
     next_round = (played_rounds.max() + 1) if len(played_rounds) else 1
-    next_round = max(next_round, to_play["round"].min())
-    return to_play[to_play["round"] <= next_round]
+    return fixtures[(fixtures["round"] == next_round) & ~fixtures["played"]]
