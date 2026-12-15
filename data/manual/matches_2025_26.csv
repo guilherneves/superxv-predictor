@@ -1,96 +1,96 @@
-date,phase,round,home,away,pts_home,pts_away
-2025-11-29,regular,1,AAC,GD Direito,13,45
-2025-11-29,regular,1,CDUP,CDUL,22,44
-2025-11-29,regular,1,CF Belenenses,Agronomia Rugby,31,29
-2025-11-29,regular,1,RC Montemor,GDS Cascais,0,110
-2025-11-30,regular,1,CR Técnico,CR São Miguel,25,28
-2025-11-30,regular,1,SL Benfica,RC Santarém,62,21
-2025-12-06,regular,2,CDUL,RC Montemor,86,0
-2025-12-06,regular,2,CR São Miguel,AAC,56,10
-2025-12-06,regular,2,GD Direito,CR Técnico,43,15
-2025-12-06,regular,2,GDS Cascais,CDUP,66,9
-2025-12-07,regular,2,Agronomia Rugby,SL Benfica,16,20
-2025-12-07,regular,2,RC Santarém,CF Belenenses,12,64
-2025-12-13,regular,3,AAC,CR Técnico,13,26
-2025-12-13,regular,3,CDUL,GDS Cascais,17,34
-2025-12-13,regular,3,CDUP,RC Montemor,49,12
-2025-12-13,regular,3,CF Belenenses,SL Benfica,17,41
-2025-12-13,regular,3,RC Santarém,Agronomia Rugby,17,40
-2025-12-14,regular,3,GD Direito,CR São Miguel,48,0
-2025-12-20,regular,4,CDUL,CDUP,40,0
-2025-12-20,regular,4,CR São Miguel,CR Técnico,32,21
-2025-12-20,regular,4,GD Direito,AAC,47,12
-2025-12-20,regular,4,GDS Cascais,RC Montemor,104,0
-2025-12-20,regular,4,RC Santarém,SL Benfica,0,85
-2025-12-21,regular,4,Agronomia Rugby,CF Belenenses,3,22
-2026-01-03,regular,5,CF Belenenses,RC Santarém,62,12
-2026-01-04,regular,5,RC Montemor,CDUL,0,45
-2026-01-04,regular,5,SL Benfica,Agronomia Rugby,23,22
-2026-01-10,regular,5,AAC,CR São Miguel,29,38
-2026-01-10,regular,5,CDUP,GDS Cascais,17,61
-2026-01-10,regular,5,CR Técnico,GD Direito,24,59
-2026-01-17,regular,6,Agronomia Rugby,RC Santarém,52,12
-2026-01-17,regular,6,CR São Miguel,GD Direito,22,33
-2026-01-17,regular,6,CR Técnico,AAC,26,22
-2026-01-17,regular,6,GDS Cascais,CDUL,26,9
-2026-01-17,regular,6,RC Montemor,CDUP,24,35
-2026-01-17,regular,6,SL Benfica,CF Belenenses,12,24
-2026-01-24,relegation,1,CDUP,AAC,37,33
-2026-01-24,title,1,CF Belenenses,CR São Miguel,40,19
-2026-01-24,title,1,GDS Cascais,CDUL,21,8
-2026-01-25,title,1,GD Direito,SL Benfica,13,25
-2026-01-31,relegation,2,AAC,CR Técnico,36,40
-2026-01-31,relegation,2,Agronomia Rugby,CDUP,66,10
-2026-01-31,title,2,CDUL,GD Direito,16,39
-2026-01-31,title,2,CR São Miguel,GDS Cascais,10,77
-2026-01-31,relegation,2,RC Santarém,RC Montemor,36,26
-2026-02-01,title,2,SL Benfica,CF Belenenses,6,13
-2026-03-07,relegation,1,RC Montemor,Agronomia Rugby,10,68
-2026-03-21,relegation,3,AAC,Agronomia Rugby,7,17
-2026-03-21,relegation,3,CDUP,RC Santarém,48,13
-2026-03-21,title,3,CF Belenenses,CDUL,43,31
-2026-03-21,title,3,GD Direito,GDS Cascais,13,9
-2026-03-21,relegation,3,RC Montemor,CR Técnico,17,59
-2026-03-22,title,3,CR São Miguel,SL Benfica,0,29
-2026-03-28,title,4,CDUL,SL Benfica,27,33
-2026-03-28,relegation,4,CR Técnico,CDUP,34,24
-2026-03-28,title,4,GD Direito,CR São Miguel,38,9
-2026-03-28,title,4,GDS Cascais,CF Belenenses,28,15
-2026-03-28,relegation,4,RC Montemor,AAC,12,39
-2026-03-29,relegation,4,RC Santarém,Agronomia Rugby,15,31
-2026-04-03,relegation,5,AAC,RC Santarém,49,31
-2026-04-03,relegation,5,Agronomia Rugby,CR Técnico,63,25
-2026-04-03,title,5,CF Belenenses,GD Direito,16,21
-2026-04-03,title,5,SL Benfica,GDS Cascais,42,28
-2026-04-04,title,5,CR São Miguel,CDUL,14,38
-2026-04-11,relegation,6,AAC,CDUP,10,29
-2026-04-11,title,6,CDUL,GDS Cascais,14,35
-2026-04-11,title,6,CR São Miguel,CF Belenenses,19,45
-2026-04-11,relegation,6,RC Santarém,CR Técnico,18,49
-2026-04-12,relegation,6,Agronomia Rugby,RC Montemor,43,22
-2026-04-12,title,6,SL Benfica,GD Direito,24,17
-2026-04-18,relegation,5,CDUP,RC Montemor,50,12
-2026-04-25,relegation,7,CDUP,Agronomia Rugby,20,46
-2026-04-25,title,7,CF Belenenses,SL Benfica,15,21
-2026-04-25,relegation,7,CR Técnico,AAC,54,37
-2026-04-25,title,7,GDS Cascais,CR São Miguel,61,17
-2026-04-25,relegation,7,RC Montemor,RC Santarém,18,30
-2026-04-26,title,7,GD Direito,CDUL,12,27
-2026-05-01,title,8,CDUL,CF Belenenses,23,10
-2026-05-01,relegation,8,CR Técnico,RC Montemor,120,0
-2026-05-01,title,8,GDS Cascais,GD Direito,21,37
-2026-05-01,relegation,8,RC Santarém,CDUP,48,37
-2026-05-03,relegation,8,Agronomia Rugby,AAC,77,26
-2026-05-03,title,8,SL Benfica,CR São Miguel,38,7
-2026-05-09,relegation,9,AAC,RC Montemor,62,5
-2026-05-09,relegation,9,Agronomia Rugby,RC Santarém,70,12
-2026-05-09,relegation,9,CDUP,CR Técnico,28,45
-2026-05-09,title,9,CR São Miguel,GD Direito,24,43
-2026-05-09,title,9,SL Benfica,CDUL,27,27
-2026-05-10,title,9,CF Belenenses,GDS Cascais,12,31
-2026-05-16,title,10,CDUL,CR São Miguel,47,7
-2026-05-16,relegation,10,CR Técnico,Agronomia Rugby,24,39
-2026-05-16,title,10,GD Direito,CF Belenenses,35,14
-2026-05-16,title,10,GDS Cascais,SL Benfica,28,14
-2026-05-16,relegation,10,RC Montemor,CDUP,26,42
-2026-05-16,relegation,10,RC Santarém,AAC,47,21
+date,phase,round,home,away,pts_home,pts_away,tries_home,tries_away
+2025-11-29,regular,1,AAC,GD Direito,13,45,1,7
+2025-11-29,regular,1,CDUP,CDUL,22,44,3,5
+2025-11-29,regular,1,CF Belenenses,Agronomia Rugby,31,29,5,4
+2025-11-29,regular,1,RC Montemor,GDS Cascais,0,110,0,16
+2025-11-30,regular,1,CR Técnico,CR São Miguel,25,28,3,3
+2025-11-30,regular,1,SL Benfica,RC Santarém,62,21,10,3
+2025-12-06,regular,2,CDUL,RC Montemor,86,0,14,0
+2025-12-06,regular,2,CR São Miguel,AAC,56,10,8,1
+2025-12-06,regular,2,GD Direito,CR Técnico,43,15,6,2
+2025-12-06,regular,2,GDS Cascais,CDUP,66,9,10,0
+2025-12-07,regular,2,Agronomia Rugby,SL Benfica,16,20,1,2
+2025-12-07,regular,2,RC Santarém,CF Belenenses,12,64,2,10
+2025-12-13,regular,3,AAC,CR Técnico,13,26,1,4
+2025-12-13,regular,3,CDUL,GDS Cascais,17,34,2,3
+2025-12-13,regular,3,CDUP,RC Montemor,49,12,7,2
+2025-12-13,regular,3,CF Belenenses,SL Benfica,17,41,2,6
+2025-12-13,regular,3,RC Santarém,Agronomia Rugby,17,40,2,6
+2025-12-14,regular,3,GD Direito,CR São Miguel,48,0,8,0
+2025-12-20,regular,4,CDUL,CDUP,40,0,6,0
+2025-12-20,regular,4,CR São Miguel,CR Técnico,32,21,4,2
+2025-12-20,regular,4,GD Direito,AAC,47,12,7,2
+2025-12-20,regular,4,GDS Cascais,RC Montemor,104,0,16,0
+2025-12-20,regular,4,RC Santarém,SL Benfica,0,85,0,13
+2025-12-21,regular,4,Agronomia Rugby,CF Belenenses,3,22,0,3
+2026-01-03,regular,5,CF Belenenses,RC Santarém,62,12,10,2
+2026-01-04,regular,5,RC Montemor,CDUL,0,45,0,7
+2026-01-04,regular,5,SL Benfica,Agronomia Rugby,23,22,2,3
+2026-01-10,regular,5,AAC,CR São Miguel,29,38,4,6
+2026-01-10,regular,5,CDUP,GDS Cascais,17,61,2,9
+2026-01-10,regular,5,CR Técnico,GD Direito,24,59,4,9
+2026-01-17,regular,6,Agronomia Rugby,RC Santarém,52,12,8,2
+2026-01-17,regular,6,CR São Miguel,GD Direito,22,33,3,5
+2026-01-17,regular,6,CR Técnico,AAC,26,22,4,3
+2026-01-17,regular,6,GDS Cascais,CDUL,26,9,4,0
+2026-01-17,regular,6,RC Montemor,CDUP,24,35,4,5
+2026-01-17,regular,6,SL Benfica,CF Belenenses,12,24,2,2
+2026-01-24,relegation,1,CDUP,AAC,37,33,,
+2026-01-24,title,1,CF Belenenses,CR São Miguel,40,19,6,3
+2026-01-24,title,1,GDS Cascais,CDUL,21,8,2,1
+2026-01-25,title,1,GD Direito,SL Benfica,13,25,1,4
+2026-01-31,relegation,2,AAC,CR Técnico,36,40,,
+2026-01-31,relegation,2,Agronomia Rugby,CDUP,66,10,,
+2026-01-31,title,2,CDUL,GD Direito,16,39,1,5
+2026-01-31,title,2,CR São Miguel,GDS Cascais,10,77,1,11
+2026-01-31,relegation,2,RC Santarém,RC Montemor,36,26,,
+2026-02-01,title,2,SL Benfica,CF Belenenses,6,13,0,1
+2026-03-07,relegation,1,RC Montemor,Agronomia Rugby,10,68,,
+2026-03-21,relegation,3,AAC,Agronomia Rugby,7,17,,
+2026-03-21,relegation,3,CDUP,RC Santarém,48,13,,
+2026-03-21,title,3,CF Belenenses,CDUL,43,31,7,4
+2026-03-21,title,3,GD Direito,GDS Cascais,13,9,1,0
+2026-03-21,relegation,3,RC Montemor,CR Técnico,17,59,,
+2026-03-22,title,3,CR São Miguel,SL Benfica,0,29,0,5
+2026-03-28,title,4,CDUL,SL Benfica,27,33,3,3
+2026-03-28,relegation,4,CR Técnico,CDUP,34,24,,
+2026-03-28,title,4,GD Direito,CR São Miguel,38,9,6,0
+2026-03-28,title,4,GDS Cascais,CF Belenenses,28,15,1,2
+2026-03-28,relegation,4,RC Montemor,AAC,12,39,,
+2026-03-29,relegation,4,RC Santarém,Agronomia Rugby,15,31,,
+2026-04-03,relegation,5,AAC,RC Santarém,49,31,,
+2026-04-03,relegation,5,Agronomia Rugby,CR Técnico,63,25,,
+2026-04-03,title,5,CF Belenenses,GD Direito,16,21,1,2
+2026-04-03,title,5,SL Benfica,GDS Cascais,42,28,5,3
+2026-04-04,title,5,CR São Miguel,CDUL,14,38,2,5
+2026-04-11,relegation,6,AAC,CDUP,10,29,,
+2026-04-11,title,6,CDUL,GDS Cascais,14,35,1,4
+2026-04-11,title,6,CR São Miguel,CF Belenenses,19,45,3,7
+2026-04-11,relegation,6,RC Santarém,CR Técnico,18,49,,
+2026-04-12,relegation,6,Agronomia Rugby,RC Montemor,43,22,,
+2026-04-12,title,6,SL Benfica,GD Direito,24,17,3,2
+2026-04-18,relegation,5,CDUP,RC Montemor,50,12,,
+2026-04-25,relegation,7,CDUP,Agronomia Rugby,20,46,,
+2026-04-25,title,7,CF Belenenses,SL Benfica,15,21,2,2
+2026-04-25,relegation,7,CR Técnico,AAC,54,37,,
+2026-04-25,title,7,GDS Cascais,CR São Miguel,61,17,9,2
+2026-04-25,relegation,7,RC Montemor,RC Santarém,18,30,,
+2026-04-26,title,7,GD Direito,CDUL,12,27,2,3
+2026-05-01,title,8,CDUL,CF Belenenses,23,10,2,2
+2026-05-01,relegation,8,CR Técnico,RC Montemor,120,0,,
+2026-05-01,title,8,GDS Cascais,GD Direito,21,37,2,4
+2026-05-01,relegation,8,RC Santarém,CDUP,48,37,,
+2026-05-03,relegation,8,Agronomia Rugby,AAC,77,26,,
+2026-05-03,title,8,SL Benfica,CR São Miguel,38,7,6,1
+2026-05-09,relegation,9,AAC,RC Montemor,62,5,,
+2026-05-09,relegation,9,Agronomia Rugby,RC Santarém,70,12,,
+2026-05-09,relegation,9,CDUP,CR Técnico,28,45,,
+2026-05-09,title,9,CR São Miguel,GD Direito,24,43,3,7
+2026-05-09,title,9,SL Benfica,CDUL,27,27,2,3
+2026-05-10,title,9,CF Belenenses,GDS Cascais,12,31,2,5
+2026-05-16,title,10,CDUL,CR São Miguel,47,7,7,1
+2026-05-16,relegation,10,CR Técnico,Agronomia Rugby,24,39,,
+2026-05-16,title,10,GD Direito,CF Belenenses,35,14,5,2
+2026-05-16,title,10,GDS Cascais,SL Benfica,28,14,4,2
+2026-05-16,relegation,10,RC Montemor,CDUP,26,42,,
+2026-05-16,relegation,10,RC Santarém,AAC,47,21,,
