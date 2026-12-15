@@ -122,7 +122,6 @@ Teams kick far more penalties when the game is expected to be close: 2.4 per tea
 
 - **2026/27:** the FPR's public Google Sheet (results, tries and bonus points), downloaded each week. The raw sheet is not stored in this repository.
 - **2025/26:** scores from Flashscore, validated against the official standings. Tries from the English Wikipedia season page, for the regular phase and title group only (66 games). Bonus points computed from these tries match the Wikipedia tables exactly.
-- Técnico–Santarém (relegation, round 1) was played but has no public result, so it is excluded. Direito–São Miguel (title, round 4) is 38–9 on Flashscore and 38–3 on Wikipedia; 38–9 is used.
 
 ## Assumptions and limitations
 
