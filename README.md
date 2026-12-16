@@ -4,6 +4,8 @@ Weekly predictions for the **Super XV**, the Portuguese rugby championship: the 
 
 Every prediction is saved before the games are played, and checked against the real results the following week.
 
+**Live app:** [superxv-predictor.streamlit.app](https://superxv-predictor.streamlit.app)
+
 ## Latest predictions
 
 *15 Dec 2026, after round 7 (39 of 66 regular-phase games played).*
